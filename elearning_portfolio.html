@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BINIYAM DESSIE - Instructional Design & E-Learning Portfolio</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use a fun, bold font family (Inter for body, system-ui for section titles to mimic 'sketch' font) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Ethiopian Flag Colors: Green (#078930), Yellow (#FCB900), Red (#E23D28) */
+        
+        /* === LIGHT MODE (DEFAULT) STYLES === */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            background-image: repeating-linear-gradient(
+                45deg, 
+                rgba(7, 137, 48, 0.05) 0px, 
+                rgba(7, 137, 48, 0.05) 10px, 
+                rgba(252, 185, 0, 0.05) 10px, 
+                rgba(252, 185, 0, 0.05) 20px,
+                rgba(226, 61, 40, 0.05) 20px, 
+                rgba(226, 61, 40, 0.05) 30px
+            );
+            scroll-behavior: smooth;
+            transition: background-color 0.3s;
+        }
+        .portfolio-container {
+            background-color: #ffffff; 
+            max-width: 900px;
+            margin: 2rem auto;
+            border: 4px solid black;
+            box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.7); 
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        /* Custom style to mimic a hand-drawn look for headers */
+        .sketch-header {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #374151; /* Dark gray */
+            padding-bottom: 0.5rem;
+            border-bottom: 3px dashed #FCB900; /* Yellow dashed line */
+            margin-bottom: 1.5rem;
+            transition: color 0.3s;
+            
+            /* CENTERING LOGIC (This makes it centered by default) */
+            display: table; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* NEW CLASS: Override to force left alignment */
+        .sketch-header-left {
+            margin-left: 0; /* Override auto to 0 */
+            margin-right: auto; /* Keeps the table display for border width, but pushes it to the left */
+        }
+
+        /* Shadow effect for cards */
+        .card-shadow {
+             box-shadow: 3px 3px 0px #078930;
+             transition: box-shadow 0.3s;
+        }
+        /* Style for the project showcase button/link */
+        .project-link {
+            transition: all 0.2s ease-in-out;
+            box-shadow: 4px 4px 0px #E23D28;
+        }
+        .project-link:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 6px 6px 0px #078930;
+        }
+        .text-black { color: #000; }
+        .text-gray-700 { color: #374151; }
+        .bg-white { background-color: #ffffff; }
+        .border-black { border-color: #000; }
+        
+        /* === DARK MODE OVERRIDES === */
+        body.dark {
+            background-color: #1f2937; 
+            background-image: repeating-linear-gradient(
+                45deg, 
+                rgba(7, 137, 48, 0.20) 0px, 
+                rgba(7, 137, 48, 0.20) 10px, 
+                rgba(252, 185, 0, 0.20) 10px, 
+                rgba(252, 185, 0, 0.20) 20px,
+                rgba(226, 61, 40, 0.20) 20px, 
+                rgba(226, 61, 40, 0.20) 30px
+            );
+        }
+        body.dark .portfolio-container {
+            background-color: #111827;
+            box-shadow: 8px 8px 0px rgba(255, 255, 255, 0.3); /* Lighter shadow in dark mode */
+            border-color: #e5e7eb;
+        }
+        body.dark .sketch-header {
+            color: #d1d5db;
+        }
+        body.dark .text-black { color: #f3f4f6; } /* H1 title */
+        body.dark .text-gray-700 { color: #9ca3af; } /* Body text */
+        body.dark .bg-white { background-color: #1f2937; } /* Cards and Nav */
+        body.dark .border-black { border-color: #e5e7eb; } /* Borders */
+        
+        /* Dark mode specific card shadows */
+        body.dark .shadow-\[3px\_3px\_0px\_\#FCB900\] { box-shadow: 3px 3px 0px #E23D28; }
+        body.dark .shadow-\[3px\_3px\_0px\_\#E23D28\] { box-shadow: 3px 3px 0px #FCB900; }
+        
+        /* Dark mode navigation bar */
+        body.dark nav { 
+            background-color: #111827; 
+            border-color: #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(255, 255, 255, 0.1);
+        }
+        body.dark nav a.text-gray-700 { color: #d1d5db; }
+        body.dark nav button { color: #fcd34d; } /* Yellow sun icon */
+
+        @media (max-width: 768px) {
+            .portfolio-container {
+                margin: 0.5rem; 
+                padding: 1rem;
+            }
+            .sketch-header {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="p-0 md:p-8">
+
+    <!-- Sticky Navigation Bar (Fixed for quick access) -->
+    <nav class="sticky top-0 z-10 bg-white border-b-4 border-black shadow-lg rounded-b-xl max-w-7xl mx-auto md:max-w-[900px] p-2 mb-4">
+        <!-- Flex container is now centered and relative -->
+        <div class="flex justify-center items-center px-4 md:px-0 relative">
+            <!-- Navigation Links - Centered by parent's justify-center -->
+            <div class="flex space-x-4 md:space-x-8 text-sm md:text-base font-semibold">
+                <a href="#about" class="text-gray-700 hover:text-[#E23D28] transition duration-150">About Me</a>
+                <a href="#skills" class="text-gray-700 hover:text-[#E23D28] transition duration-150">Skills</a>
+                <a href="#portfolio" class="text-gray-700 hover:text-[#E23D28] transition duration-150">Portfolio</a>
+                <a href="#contact" class="text-gray-700 hover:text-[#E23D28] transition duration-150">Contact</a>
+            </div>
+            
+            <!-- Dark Mode Toggle Button - Absolutely positioned to the right -->
+            <button id="theme-toggle" class="p-2 rounded-full text-gray-700 hover:text-[#FCB900] transition duration-150 focus:outline-none absolute right-4">
+                <!-- Icon will be updated by JavaScript -->
+                <i id="theme-icon" class="fas fa-sun text-lg"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <div class="portfolio-container">
+
+        <!-- Header: Name, Title, and Contact Info -->
+        <header class="mb-6" id="header">
+            <div class="flex flex-col md:flex-row items-center text-left">
+                
+                <!-- Profile Image (Placeholder URL - REPLACE THIS SRC WITH YOUR IMAGE URL) -->
+                <img src="cv.jpg" 
+                     alt="Biniyam Dessie  Profile Picture" 
+                     class="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover border-4 border-black mb-4 md:mr-6 md:mb-0 
+                            shadow-[4px_4px_0px_#FCB900] flex-shrink-0">
+                
+                <!-- Text Content (Now centered horizontally) -->
+                <div class="w-full text-center">
+                    <h1 class="text-xl md:text-2xl font-extrabold text-black mb-0 md:mb-1">BINIYAM DESSIE</h1> 
+                    
+                    <h2 class="text-base md:text-xl font-bold text-[#E23D28] mb-4 border-b-4 border-dashed border-[#E23D28] inline-block pb-1">
+                        Instructional Design & E-Learning Developer
+                    </h2>
+
+                    <!-- Contact Info -->
+                    <div class="flex flex-col md:flex-row space-y-1 md:space-y-0 md:space-x-4 text-sm text-gray-700 justify-center">
+                        <p><i class="fas fa-map-marker-alt text-[#078930]"></i> Addis Ababa, Ethiopia</p>
+                        <p><i class="fas fa-phone text-[#078930]"></i> +251907076841</p>
+                        <p><i class="fas fa-envelope text-[#078930]"></i> biniyamdessie@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- SUMMARY SECTION -->
+        <div class="mb-6 p-4 bg-white rounded-xl border-2 border-black shadow-[3px_3px_0px_#FCB900]" id="about">
+            <!-- ADDED 'sketch-header-left' CLASS HERE -->
+            <h3 class="sketch-header sketch-header-left text-xl">About Me</h3>
+            <p class="text-gray-700 text-sm leading-relaxed text-left">
+                As a Business Management graduate and E-Learning Developer, I combine strategic thinking with creative design to transform complex content into engaging, effective, and measurable learning experiences.                <br><br>
+                My background enables me to apply key instructional design principles while confidently managing the technical side of course development. I’m skilled at creating interactive, effective learning experiences and committed to delivering results that make a real impact.            </p>
+        </div>
+
+        <!-- SKILLS SECTION -->
+        <div class="mb-6 p-4 bg-white rounded-xl border-2 border-black shadow-[3px_3px_0px_#E23D28]" id="skills">
+            <!-- This header remains centered by default -->
+            <h3 class="sketch-header text-xl">Core E-Learning & Technical Skills</h3>
+            <div class="space-y-4 text-left">
+                
+                <!-- Instructional Design Methodology -->
+                <p class="text-sm font-semibold text-[#078930] flex items-center gap-2"><i class="fas fa-drafting-compass"></i> INSTRUCTIONAL DESIGN METHODOLOGY</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-3 gap-y-2 text-sm pl-4 text-gray-700"> 
+                    <li class="flex items-center gap-1"><i class="fas fa-star text-[#FCB900]"></i> ADDIE & SAM</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-star text-[#FCB900]"></i> Needs Analysis & TNA</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-star text-[#FCB900]"></i> Storyboarding</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-star text-[#FCB900]"></i> Assessment Design</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-star text-[#FCB900]"></i> Copywriting/Editing</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-star text-[#FCB900]"></i> SCORM & xAPI</li>
+                </ul>
+
+                <!-- Authoring & LMS Platforms -->
+                <p class="text-sm font-semibold text-[#078930] flex items-center gap-2 pt-2"><i class="fas fa-laptop-code"></i> AUTHORING & LMS PLATFORMS</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-3 gap-y-2 text-sm pl-4 text-gray-700"> 
+                    <li class="flex items-center gap-1"><i class="fas fa-tools text-[#E23D28]"></i> Articulate Storyline</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-tools text-[#E23D28]"></i> Articulate Rise 360</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-tools text-[#E23D28]"></i> Moodle & Totara LMS</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-video text-[#E23D28]"></i> Vyond / Video Editing</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-code text-[#E23D28]"></i> HTML/CSS/JS (Custom Dev)</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-tools text-[#E23D28]"></i> Canva</li>
+                </ul>
+                
+                <!-- Business & Soft Skills -->
+                <p class="text-sm font-semibold text-[#078930] flex items-center gap-2 pt-2"><i class="fas fa-chart-line"></i> BUSINESS & SOFT SKILLS</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-3 gap-y-2 text-sm pl-4 text-gray-700"> 
+                    <li class="flex items-center gap-1"><i class="fas fa-briefcase text-[#FCB900]"></i> Project Management</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-lightbulb text-[#FCB900]"></i> Creative Problem-Solving</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-user-friends text-[#FCB900]"></i> Client Communication</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <!-- PORTFOLIO PROJECTS SECTION -->
+        <!-- This header remains centered as a main section title -->
+        <h2 class="sketch-header text-2xl" id="portfolio">Featured E-Learning Projects & Materials</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+            <!-- Project Card 1: Interactive Compliance Training -->
+            <div class="bg-white rounded-xl border-2 border-black p-4 card-shadow">
+                <h4 class="text-xl font-extrabold text-[#E23D28] mb-1">Interactive Compliance Training</h4>
+                <p class="text-xs font-mono bg-gray-100 px-2 py-1 rounded-full border border-gray-300 inline-block mb-3">Articulate Storyline 360 | SCORM</p>
+                <p class="text-sm text-gray-700 mb-3">A scenario-based module designed to improve employee adherence to internal security policies. Features custom variables and drag-and-drop interactions. 
+                    <br><br>My Role: ID, Storyboarding, Development & QA. </p>
+                <a href="https://storylineinformationsecurity.vercel.app/" class="project-link block w-full text-center bg-[#FCB900] text-black py-2 rounded-lg font-bold border-2 border-black hover:bg-[#FCD858]">
+                    <i class="fas fa-play-circle"></i> View Live Demo
+                </a>
+            </div>
+
+            <!-- Project Card 2: New Hire Onboarding Path -->
+            <div class="bg-white rounded-xl border-2 border-black p-4 card-shadow">
+                <h4 class="text-xl font-extrabold text-[#E23D28] mb-1">New Hire Onboarding Path</h4>
+                <p class="text-xs font-mono bg-gray-100 px-2 py-1 rounded-full border border-gray-300 inline-block mb-3">Articulate Rise 360 | Moodle Integration</p>
+                <p class="text-sm text-gray-700 mb-3">A responsive, modular learning path focused on rapid knowledge transfer for new sales representatives across multiple devices. <br> <br> My Role: Content Curation, Rise Development, LMS deployment.</p>
+                <a href="https://rise5day.vercel.app/" class="project-link block w-full text-center bg-[#078930] text-white py-2 rounded-lg font-bold border-2 border-black hover:bg-[#08a53e]">
+                    <i class="fas fa-file-alt"></i> See Course
+                </a>
+            </div>
+
+            <!-- Project Card 3: Moodle Customization & Course Administration -->
+            <div class="bg-white rounded-xl border-2 border-black p-4 card-shadow">
+                <h4 class="text-xl font-extrabold text-[#E23D28] mb-1">Moodle Customization & Administration</h4>
+                <p class="text-xs font-mono bg-gray-100 px-2 py-1 rounded-full border border-gray-300 inline-block mb-3">Moodle | PHP/MySQL | Freelance Client</p>
+                <p class="text-sm text-gray-700 mb-3">Customized Moodle theme elements and implemented user enrollment automation scripts using my Computer Science background, resulting in a 20% reduction in admin time. Provided continuous course administration support.</p>
+                <a href="https://biruh.org/maxxy/" class="project-link block w-full text-center bg-gray-700 text-white py-2 rounded-lg font-bold border-2 border-black hover:bg-gray-600">
+                    <i class="fas fa-code-branch"></i> Elearning Portal
+                </a>
+            </div>
+            
+            <!-- NEW Project Card 4: Modules and Materials -->
+            <div class="bg-white rounded-xl border-2 border-black p-4 card-shadow">
+                <h4 class="text-xl font-extrabold text-[#E23D28] mb-1">Reusable Modules & Instructional Materials</h4>
+                <p class="text-xs font-mono bg-gray-100 px-2 py-1 rounded-full border border-gray-300 inline-block mb-3">Vyond | Job Aids | Graphics</p>
+                <p class="text-sm text-gray-700 mb-3">A collection of supporting materials, including animated explainer videos, high-fidelity job aids (PDF/HTML), and custom graphics (SVG/PNG) developed to enhance training and provide performance support beyond the core courseware.</p>
+                <a href="https://globalphc.my.canva.site/portfoliobiniyamd" class="project-link block w-full text-center bg-[#FCB900] text-black py-2 rounded-lg font-bold border-2 border-black hover:bg-[#FCD858]">
+                    <i class="fas fa-puzzle-piece"></i> View Material Samples
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- CONTACT SECTION -->
+        <div class="p-4 bg-white rounded-xl border-2 border-black shadow-[3px_3px_0px_#FCB900]" id="contact">
+            <!-- This header remains centered by default -->
+            <h3 class="sketch-header text-xl">Ready to collaborate? Let's connect.</h3>
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+                
+                <a href="mailto:biniyamdessie@gmail.com" class="flex items-center gap-3 text-lg text-black font-extrabold bg-[#FCB900] p-3 rounded-lg border-2 border-black project-link">
+                    <i class="fas fa-envelope text-2xl"></i> Send Me An Email
+                </a>
+                
+                <p class="text-sm text-gray-600">
+                    References and full work samples are available upon direct request.
+                </p>
+            </div>
+        </div>
+
+    </div> <!-- End Portfolio Container -->
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const body = document.body;
+
+        // Function to set the theme
+        function setTheme(isDark) {
+            if (isDark) {
+                body.classList.add('dark');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Initialize theme based on local storage or system preference
+        function initTheme() {
+            const storedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+                setTheme(true);
+            } else {
+                setTheme(false);
+            }
+        }
+
+        // Handle button click
+        themeToggle.addEventListener('click', () => {
+            const isDark = body.classList.contains('dark');
+            setTheme(!isDark);
+        });
+
+        // Run initialization
+        window.onload = initTheme;
+    </script>
+
+</body>
+</html>
